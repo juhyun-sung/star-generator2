@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>나만의 별자리 생성기</title>
+  <meta name="description" content="이름을 입력하면 세상에 하나뿐인 별자리를 만들어 주는 생성형 웹페이지">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">✦ Generative Constellation ✦</p>
+    <h1>나만의 별자리 생성기</h1>
+    <p class="subtitle">이름과 생년월일을 입력하면, 밤하늘에 단 하나뿐인 당신의 별자리가 떠오릅니다.</p>
+  </header>
+
+  <main>
+    <form id="nameForm" class="input-card" autocomplete="off">
+      <div class="field name-field">
+        <label for="nameInput">이름</label>
+        <input id="nameInput" type="text" maxlength="20" placeholder="예: 성주현" required>
+      </div>
+      <div class="field date-field">
+        <label for="birthInput">생년월일</label>
+        <input id="birthInput" type="date" min="1900-01-01" required>
+      </div>
+      <div class="form-buttons">
+        <button type="submit" class="btn primary">별자리 만들기</button>
+        <button type="button" id="randomBtn" class="btn ghost" title="아무 이름과 생일로 만들어 보기">🎲 랜덤</button>
+      </div>
+    </form>
+
+    <section id="result" class="result hidden" aria-live="polite">
+      <div class="sky-wrap">
+        <canvas id="sky" aria-label="생성된 별자리 그림"></canvas>
+      </div>
+
+      <article class="info">
+        <p class="owner"><span id="ownerName"></span>님의 별자리 · <span id="birthText"></span></p>
+        <h2 id="constName"></h2>
+        <p id="constStory" class="story"></p>
+
+        <dl class="stats">
+          <div><dt>별의 개수</dt><dd id="starCount"></dd></div>
+          <div><dt>수호 키워드</dt><dd id="keyword"></dd></div>
+          <div><dt>행운의 색</dt><dd><span id="colorDot" class="dot"></span><span id="luckyColor"></span></dd></div>
+          <div><dt>행운의 숫자</dt><dd id="luckyNumber"></dd></div>
+          <div><dt>탄생 별자리</dt><dd id="zodiac"></dd></div>
+          <div><dt>탄생석</dt><dd id="birthstone"></dd></div>
+        </dl>
+
+        <div class="today">
+          <p class="today-label">오늘의 한마디 · <span id="todayDate"></span></p>
+          <p id="todayMsg"></p>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="saveBtn" class="btn primary">🖼️ 이미지 저장</button>
+          <button type="button" id="shareBtn" class="btn ghost">🔗 링크 복사</button>
+        </div>
+        <p id="toast" class="toast" role="status"></p>
+      </article>
+    </section>
+
+    <section class="how">
+      <h3>어떻게 만들어지나요?</h3>
+      <ol>
+        <li>입력한 이름과 생년월일을 <b>해시 함수</b>로 숫자(시드)로 바꿉니다.</li>
+        <li>시드로 <b>난수 생성기</b>를 돌려 별의 위치·개수·이름을 정합니다. 그래서 같은 이름·생일이면 언제나 같은 별자리가 나와요.</li>
+        <li>별들을 <b>최소 신장 트리</b> 방식으로 가장 가까운 순서대로 이어 별자리 모양을 그립니다.</li>
+        <li>탄생 별자리와 탄생석은 생일 날짜로 정해지고, ‘오늘의 한마디’는 오늘 날짜를 더해 매일 바뀝니다.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <p>만든 사람: <b>성주현</b></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
