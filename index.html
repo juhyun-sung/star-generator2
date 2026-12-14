@@ -11,13 +11,26 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="hero">
+  <canvas id="space" aria-hidden="true"></canvas>
+
+  <nav class="topnav">
+    <a href="#top" class="logo">✦ 별자리 생성기</a>
+    <div class="nav-links">
+      <a href="#make">만들기</a>
+      <a href="#match">궁합</a>
+      <a href="#how">원리</a>
+      <a href="#reviews">후기</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
     <p class="eyebrow">✦ Generative Constellation ✦</p>
     <h1>나만의 별자리 생성기</h1>
     <p class="subtitle">이름과 생년월일을 입력하면, 밤하늘에 단 하나뿐인 당신의 별자리가 떠오릅니다.</p>
   </header>
 
   <main>
+    <div id="make" class="anchor"></div>
     <form id="nameForm" class="input-card" autocomplete="off">
       <div class="field name-field">
         <label for="nameInput">이름</label>
@@ -65,7 +78,71 @@
       </article>
     </section>
 
-    <section class="how">
+    <section class="match" id="match">
+      <div class="section-title">
+        <p class="eyebrow">✦ Constellation Match ✦</p>
+        <h3>별자리 궁합</h3>
+        <p class="subtitle">두 사람의 별자리가 밤하늘에서 만나면 어떤 빛을 낼까요?</p>
+      </div>
+
+      <form id="matchForm" class="match-form" autocomplete="off">
+        <div class="person-card">
+          <p class="person-label">나</p>
+          <div class="field">
+            <label for="matchNameA">이름</label>
+            <input id="matchNameA" type="text" maxlength="20" placeholder="내 이름">
+          </div>
+          <div class="field">
+            <label for="matchBirthA">생년월일</label>
+            <input id="matchBirthA" type="date" min="1900-01-01">
+          </div>
+        </div>
+
+        <div class="match-heart" aria-hidden="true">♡</div>
+
+        <div class="person-card">
+          <p class="person-label">상대</p>
+          <div class="field">
+            <label for="matchNameB">이름</label>
+            <input id="matchNameB" type="text" maxlength="20" placeholder="상대 이름">
+          </div>
+          <div class="field">
+            <label for="matchBirthB">생년월일</label>
+            <input id="matchBirthB" type="date" min="1900-01-01">
+          </div>
+        </div>
+
+        <div class="match-submit">
+          <button type="submit" class="btn primary">💞 궁합 보기</button>
+          <p id="matchMsg" class="toast" role="status"></p>
+        </div>
+      </form>
+
+      <div id="matchResult" class="match-result hidden" aria-live="polite">
+        <div class="sky-wrap">
+          <canvas id="matchSky" aria-label="두 사람의 별자리가 이어진 그림"></canvas>
+        </div>
+
+        <div class="match-info">
+          <div class="score-box">
+            <p class="score-label">궁합 점수</p>
+            <p class="score"><span id="matchScore">0</span><small>점</small></p>
+            <div class="score-track"><div id="scoreBar" class="score-bar"></div></div>
+            <p id="matchTier" class="match-tier"></p>
+            <p id="matchText" class="story"></p>
+          </div>
+
+          <dl class="match-details">
+            <div><dt>두 사람의 별자리</dt><dd id="matchPair"></dd></div>
+            <div><dt>탄생 별자리 조합</dt><dd id="matchZodiac"></dd><dd id="matchElement" class="detail-sub"></dd></div>
+            <div><dt>두 별이 만나 생긴 별자리</dt><dd id="matchUnion" class="union"></dd></div>
+            <div><dt>함께하면 좋은 일</dt><dd id="matchTogether"></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="how" id="how">
       <h3>어떻게 만들어지나요?</h3>
       <ol>
         <li>입력한 이름과 생년월일을 <b>해시 함수</b>로 숫자(시드)로 바꿉니다.</li>
@@ -74,12 +151,51 @@
         <li>탄생 별자리와 탄생석은 생일 날짜로 정해지고, ‘오늘의 한마디’는 오늘 날짜를 더해 매일 바뀝니다.</li>
       </ol>
     </section>
+    <section class="reviews" id="reviews">
+      <div class="section-title">
+        <p class="eyebrow">✦ Reviews ✦</p>
+        <h3>이용 후기</h3>
+        <p class="subtitle">나만의 별자리를 만들어 보셨나요? 소감을 남겨주세요.</p>
+      </div>
+
+      <div class="review-layout">
+        <aside class="review-side">
+          <div class="review-summary">
+            <p id="avgScore" class="avg-score">-</p>
+            <p id="avgStars" class="avg-stars">☆☆☆☆☆</p>
+            <p id="reviewCount" class="review-count">후기 0개</p>
+          </div>
+
+          <form id="reviewForm" class="review-form" autocomplete="off">
+            <div class="field">
+              <label>별점</label>
+              <div id="starPicker" class="star-picker"></div>
+            </div>
+            <div class="field">
+              <label for="reviewName">닉네임</label>
+              <input id="reviewName" type="text" maxlength="12" placeholder="닉네임">
+            </div>
+            <div class="field">
+              <label for="reviewText">후기 <span id="charCount" class="char-count">0 / 200</span></label>
+              <textarea id="reviewText" maxlength="200" rows="4" placeholder="별자리 생성기를 써 본 소감을 적어주세요"></textarea>
+            </div>
+            <button type="submit" class="btn primary">후기 남기기</button>
+            <p id="reviewMsg" class="toast" role="status"></p>
+          </form>
+        </aside>
+
+        <div id="reviewList" class="review-list"></div>
+      </div>
+    </section>
   </main>
 
   <footer>
     <p>만든 사람: <b>성주현</b></p>
   </footer>
 
+  <script src="space.js"></script>
   <script src="script.js"></script>
+  <script src="match.js"></script>
+  <script src="reviews.js"></script>
 </body>
 </html>
